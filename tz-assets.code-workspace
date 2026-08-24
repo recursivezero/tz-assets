@@ -33,6 +33,7 @@
 			"titleBar.inactiveBackground": "#292fe799",
 			"titleBar.inactiveForeground": "#e7e7e799"
 		},
-		"peacock.color": "#292fe7"
+		"peacock.color": "#292fe7",
+		"folder-color.pathColors": []
 	}
 }

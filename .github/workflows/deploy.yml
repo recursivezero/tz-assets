@@ -1,4 +1,4 @@
-name: Deploy Threadzip Assets Worker
+name: Deploy Threadzip Assets
 
 on:
   push:
@@ -29,6 +29,26 @@ jobs:
 
       - name: Deploy Worker
         run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Upload index.html to R2
+        run: |
+          npx wrangler r2 object put threadzip-bucket/index.html \
+            --file=./public/index.html \
+            --remote \
+            --content-type="text/html; charset=UTF-8"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Upload logo.png to R2
+        run: |
+          npx wrangler r2 object put threadzip-bucket/logo.png \
+            --file=./public/logo.png \
+            --remote \
+            --content-type="image/png"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
