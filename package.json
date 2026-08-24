@@ -1,13 +1,14 @@
 {
   "name": "threadzip-assets-worker",
-  "version": "1.0.0",
-  "description": "",
+  "version": "1.1.0",
+  "description": "Repo for threadzip cdn main page display; using cloudflare worker to deploy",
+  "homepage": "https://asstes.threadzip.com",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "RecursiveZero",
   "license": "ISC",
   "devDependencies": {
     "wrangler": "^4.125.0"
