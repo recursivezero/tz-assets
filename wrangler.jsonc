@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "threadzip-assets",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-24",
+
+  "r2_buckets": [
+    {
+      "binding": "ASSETS",
+      "bucket_name": "threadzip-bucket",
+      "remote": true
+    }
+  ],
+
+  "routes": [
+    {
+      "pattern": "assets.threadzip.com/*",
+      "zone_name": "threadzip.com"
+    }
+  ]
+}
